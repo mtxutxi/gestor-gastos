@@ -1,0 +1,40 @@
+{
+  "be953a07-fc18-4a63-9c90-8512afbaedc3": [
+    {
+      "producto": "Coca cola zero",
+      "precio": 10.0
+    }
+  ],
+  "fdf97a7a-59e0-4fa7-90f1-b9b19311df62": [
+    {
+      "producto": "Classic zinger",
+      "precio": 5.9
+    },
+    {
+      "producto": "Patatine m",
+      "precio": 3.2
+    },
+    {
+      "producto": "Acqua naturale",
+      "precio": 1.3
+    },
+    {
+      "producto": "Double crispy",
+      "precio": 2.5
+    }
+  ],
+  "127782f9-5da3-43c8-8790-d8482e30426f": [
+    {
+      "producto": "Camiseta chico chaotic bp black",
+      "precio": 3.99
+    },
+    {
+      "producto": "Camiseta chico 1x1 rib relax phantom",
+      "precio": 6.99
+    },
+    {
+      "producto": "Camiseta chico denim terry system blk",
+      "precio": 3.99
+    }
+  ]
+}
