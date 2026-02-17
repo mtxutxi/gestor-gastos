@@ -36,9 +36,9 @@ def clean_text(text):
     text = " ".join(text.split())
     return text.capitalize()
 
-def parse_gemini_response(response_text):
+def parse_ai_response(response_text):
     """
-    Limpia y parsea el JSON de salida de Gemini de forma robusta.
+    Limpia y parsea el JSON de salida de la IA de forma robusta.
     """
     # 1. Asegurarnos de que recibimos un string
     text = str(response_text)

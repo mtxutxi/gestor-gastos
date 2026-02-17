@@ -3,7 +3,7 @@ import pandas as pd
 from config import __init__ 
 from components.sidebar import render_sidebar
 from utils.document_processor import process_receipt
-from utils.json_storage import parse_gemini_response
+from utils.json_storage import parse_ai_response
 from utils.excel_manager import save_and_style, load_existing_data
 from utils.ui_helper import load_css, render_header, render_metric_card
 from utils.email_sender import send_email_with_excel
@@ -13,7 +13,7 @@ from utils.details_manager import append_details
 
 # Configuración de página
 st.set_page_config(
-    page_title="Gestor de Gastos IA",
+    page_title="Gestor de Gastos IA (Ollama)",
     page_icon="💸",
     layout="wide"
 )
@@ -77,15 +77,15 @@ if page == "📂 Procesador de Tickets":
                 elif uploaded_file.name.lower().endswith(".heic"):
                     file_type = "image/heic"
                 
-                # 1. Procesar con Gemini
+                # 1. Procesar con Ollama
                 raw_response = process_receipt(bytes_data, mime_type=file_type)
                 
                 if "QUOTA_EXCEEDED" in raw_response:
-                    st.error("⚠️ Has agotado tus tokens de la API de Gemini. Por favor espera un momento o revisa tu plan.")
+                    st.error("⚠️ Error de cuota o límite en el motor de IA. Por favor espera un momento.")
                     continue
                 
                 # 2. Parsear JSON
-                parsed_data = parse_gemini_response(raw_response)
+                parsed_data = parse_ai_response(raw_response)
                 
                 # REGLA: Si la IA devuelve error de lectura o vacío, saltar
                 if not parsed_data or "Error de lectura" in str(parsed_data) or parsed_data.get("comercio") == "Desconocido":
@@ -143,21 +143,36 @@ if page == "📂 Procesador de Tickets":
                 df["fecha"] = pd.to_datetime(df["fecha"], errors='coerce')
 
             # --- VERIFICACIÓN DE TOTALES (Auto-Correction) ---
-            # Sumar Base + Cuota IVA y corregir Total si no coincide
-            if {"base", "cuota_iva", "total"}.issubset(df.columns):
-                for idx, row in df.iterrows():
-                    try:
-                        base = float(row.get("base") or 0)
-                        cuota = float(row.get("cuota_iva") or 0)
-                        original_total = float(row.get("total") or 0)
-                        
-                        calc_total = base + cuota
-                        
-                        # Si la diferencia es mayor a 1 céntimo, corregimos con la suma calculada
-                        if abs(calc_total - original_total) > 0.01 and calc_total > 0:
-                            df.at[idx, "total"] = calc_total
-                    except:
-                        pass # Si falla conversión, mantenemos original
+            # Comprobar consistencia: Total vs (Base + IVA) vs Suma de Items
+            for idx, row in df.iterrows():
+                try:
+                    extracted_total = float(row.get("total") or 0)
+                    base = float(row.get("base") or 0)
+                    cuota = float(row.get("cuota_iva") or 0)
+                    
+                    # 1. Calcular suma de items si están disponibles
+                    ticket_uuid = row.get("uuid")
+                    items = []
+                    if ticket_uuid and "temp_items_map" in st.session_state:
+                        items = st.session_state.temp_items_map.get(ticket_uuid, [])
+                    
+                    item_sum = sum(float(item.get("precio") or 0) for item in items) if items else 0
+                    tax_sum = base + cuota
+                    
+                    # 2. Lógica de decisión:
+                    # Si la suma de items es positiva y consistente con tax_sum o total, es la más fiable.
+                    if item_sum > 0:
+                        # Si item_sum difiere del total pero coincide con tax_sum (o viceversa), confiar en item_sum
+                        if abs(item_sum - extracted_total) > 0.01:
+                             df.at[idx, "total"] = item_sum
+                             # Re-ajustar base si es necesario para mantener coherencia
+                             if abs(item_sum - tax_sum) > 0.01 and base > 0:
+                                 df.at[idx, "base"] = item_sum - cuota
+                    elif abs(tax_sum - extracted_total) > 0.01 and tax_sum > 0:
+                        # Si no hay items, confiar en la suma de base + iva
+                        df.at[idx, "total"] = tax_sum
+                except:
+                    pass # Evitar que errores de conversión rompan el bucle
 
             # Reordenar columnas (User Request: Comercio First, Categoria Last)
             expected_cols = ["uuid", "comercio", "fecha", "total", "categoria"]

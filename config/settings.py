@@ -1,11 +1,3 @@
-from google import genai
-
-# Tu API Key sigue siendo válida para la versión 1.5
-client = genai.Client(api_key="AIzaSyByilodUX29P_ZbIQY0b0jDdJoAvXsessI")
-
-# CAMBIO: Usamos gemini-1.5-flash para tener más margen de cuota
-MODEL_ID = 'gemini-1.5-flash'
-
 # --- OLLAMA CONFIGURATION (Local AI) ---
 OLLAMA_BASE_URL = "http://localhost:11434"
 # Models to use (User must 'ollama pull' these)

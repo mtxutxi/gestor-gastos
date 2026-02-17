@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Gestor Gastos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        /* ESTILOS ORIGINALES PRESERVADOS CON MEJORAS DE HOVER */
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Arial, sans-serif; color: #2c3e50; line-height: 1.6; }
+        
+        .header-section { background: #1a237e; color: white; padding: 50px 0; border-bottom: 4px solid #ffd600; }
+        
+        .section-title { border-left: 5px solid #1a237e; padding-left: 15px; margin: 40px 0 20px; color: #1a237e; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Tarjetas con efecto de elevación */
+        .card { 
+            border: none; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+            margin-bottom: 25px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        .table-tech thead { background: #1a237e; color: white; }
+        
+        /* Pasos lógicos con hover dinámico */
+        .logic-step { 
+            background: #e8eaf6; 
+            border-radius: 8px; 
+            padding: 20px; 
+            border-left: 4px solid #3f51b5; 
+            height: 100%; 
+            transition: background 0.3s ease, border-left-color 0.3s ease;
+        }
+        .logic-step:hover {
+            background: #d1d9ff;
+            border-left-color: #1a237e;
+        }
+
+        code { color: #c2185b; font-weight: bold; background: #fce4ec; padding: 2px 5px; border-radius: 4px; }
+        
+        .folder-structure { 
+            background: #263238; 
+            color: #80cbc4; 
+            padding: 20px; 
+            border-radius: 8px; 
+            font-family: 'Courier New', Courier, monospace; 
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .file-name { color: #ffcb6b; font-weight: bold; }
+        .folder-name { color: #89ddff; font-weight: bold; }
+        .excel-file { color: #a5d6a7; font-style: italic; }
+
+        /* ESTILOS MULTIMEDIA CON SOMBRAS Y HOVER */
+        .media-box {
+            border: 2px solid #1a237e;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .media-box:hover {
+            border-color: #ffd600;
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .media-label {
+            font-size: 0.75rem;
+            color: #1a237e;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        img, video {
+            width: 100%;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-section text-center shadow-sm">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Gestión de Gastos</h1>
+            <p class="lead opacity-75">Procesamiento Inteligente de Tickets con IA Local</p>
+            <div class="mt-4">
+                <span class="badge bg-light text-primary p-2 shadow-sm">Ollama (Llama 3.2 Vision)</span>
+                <span class="badge bg-light text-primary p-2 shadow-sm mx-2">Streamlit Framework</span>
+                <span class="badge bg-light text-primary p-2 shadow-sm">Gestión XLSX Multicapa</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container pb-5">
+
+        <section>
+            <h3 class="section-title">1. Propósito Principal</h3>
+            <div class="card p-4">
+                <p class="mb-0">La aplicación es un gestor de gastos inteligente diseñado para automatizar la contabilidad personal mediante IA local (Ollama). Su función principal es transformar imágenes de tickets físicos en datos estructurados, permitiendo categorizar los gastos, consultar productos, generar reportes profesionales y enviarlos por correo electrónico.</p>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="section-title">2. Estructura de la Interfaz de Usuario</h3>
+            <p>Al procesar un ticket, la aplicación despliega tres niveles de visualización jerárquica:</p>
+            
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="logic-step shadow-sm">
+                        <h6><i class="bi bi-pie-chart-fill me-2"></i>Nivel 1: Porcentajes</h6>
+                        <p class="small">Muestra la distribución porcentual del gasto por categorías, permitiendo identificar rápidamente los focos de consumo.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="logic-step shadow-sm">
+                        <h6><i class="bi bi-list-check me-2"></i>Nivel 2: Tabla de Comercios</h6>
+                        <p class="small">Organiza los tickets por comercio. Incluye un botón de "Detalles" para expandir ítems y un enlace directo a Google para auditoría externa.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="logic-step shadow-sm">
+                        <h6><i class="bi bi-calculator me-2"></i>Nivel 3: Resumen de Gastos</h6>
+                        <p class="small">Consolidado final por categorías que incluye el botón de guardado y la opción de envío de reportes vía email.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="section-title">3. Organización del Sistema (File System)</h3>
+            <div class="folder-structure shadow-lg mb-4">
+                <div><span class="file-name">app.py</span> - Controlador central de la interfaz y orquestador de estados.</div>
+                <div><span class="file-name">requirements.txt</span> - Lista de dependencias del entorno Python.</div>
+                <div class="ms-3 mt-2"><span class="folder-name">utils/</span> (Procesamiento Lógico)</div>
+                <div class="ms-4">├─ <span class="file-name">ai_interface.py</span> - Comunicación con Ollama y Prompt Engineering.</div>
+                <div class="ms-4">├─ <span class="file-name">document_processor.py</span> - Normalización de PDF/HEIC a imagen.</div>
+                <div class="ms-4">├─ <span class="file-name">json_storage.py</span> - Validación y limpieza de datos JSON.</div>
+                <div class="ms-4">├─ <span class="file-name">excel_manager.py</span> - Generación de reportes XLSX y estilos.</div>
+                <div class="ms-4">├─ <span class="file-name">email_sender.py</span> - Configuración del protocolo SMTP.</div>
+                <div class="ms-4">├─ <span class="file-name">ui_helper.py</span> - Estilos CSS y tarjetas de métricas.</div>
+                <div class="ms-4">└─ <span class="file-name">details_manager.py</span> - Persistencia de ítems en JSON.</div>
+                <div class="ms-3 mt-2"><span class="folder-name">components/</span></div>
+                <div class="ms-4">└─ <span class="file-name">sidebar.py</span> - Dashboard lateral reactivo y borrado total.</div>
+                <div class="ms-3 mt-2"><span class="folder-name">config/</span></div>
+                <div class="ms-4">└─ <span class="file-name">settings.py</span> - Constantes del sistema y rutas.</div>
+                <div class="ms-3 mt-2"><span class="folder-name">documents/</span> (Almacenamiento)</div>
+                <div class="ms-4 text-white">├─ <span class="excel-file">gastos.xlsx</span> - Base de datos histórica.</div>
+                <div class="ms-4 text-white">└─ <span class="excel-file">gastos_mensuales.xlsx</span> - Reporte consolidado.</div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="section-title">4. Flujo de la App</h3>
+            <div class="card p-4">
+                <p class="mb-3 text-dim">El sistema sigue un flujo secuencial que transforma una entrada analógica en un activo digital estructurado:</p>
+                <ol class="mb-0">
+                    <li class="mb-2">
+                        <strong>Ingesta:</strong> Carga inicial en <code>app.py</code> y normalización visual mediante <code>document_processor.py</code>.
+                    </li>
+                    <li class="mb-2">
+                        <strong>Análisis y Procesamiento:</strong> El módulo <code>ai_interface.py</code> consulta a <strong>Ollama</strong> para realizar la extracción de datos mediante <em>Prompt Engineering</em>.
+                    </li>
+                    <li class="mb-2">
+                        <strong>Depuración:</strong> El script <code>json_storage.py</code> valida la estructura JSON y corrige errores de codificación u OCR para asegurar la integridad del dato.
+                    </li>
+                    <li class="mb-2">
+                        <strong>Sincronización y Persistencia:</strong> Al accionar el guardado, <code>excel_manager.py</code> genera físicamente los archivos <code>gastos.xlsx</code> y <code>gastos_mensuales.xlsx</code> en el directorio <code>/documents</code>.
+                    </li>
+                    <li>
+                        <strong>Actualización de la Sidebar:</strong> El componente <code>sidebar.py</code> se refresca dinámicamente para mostrar los totales acumulados y el volumen de tickets procesados.
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="section-title">5. Resumen de las dependencias del proyecto</h3>
+            <div class="card p-4 mb-3 border-0 bg-transparent text-dim">
+                <p>Este apartado detalla las librerías externas integradas para habilitar las capacidades de procesamiento y visualización del sistema:</p>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover bg-white border text-center shadow-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="py-3">Librería</th>
+                            <th class="py-3">Propósito Técnico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="py-3"><strong>Streamlit</strong></td>
+                            <td>Framework encargado de la interfaz de usuario reactiva y la gestión de los estados de sesión.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3"><strong>Ollama</strong></td>
+                            <td>Motor de inferencia local que ejecuta el modelo <strong>Llama 3.2 Vision</strong> para el análisis de documentos.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3"><strong>Pandas</strong></td>
+                            <td>Biblioteca fundamental para la estructuración, limpieza y agregación de los datos extraídos.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3"><strong>OpenPyXL</strong></td>
+                            <td>Motor utilizado para generar los archivos Excel con estilos personalizados y tablas resumen.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3"><strong>Smtplib</strong></td>
+                            <td>Protocolo que permite el envío automático de informes financieros mediante el servidor configurado en <code>settings.py</code>.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3"><strong>PyMuPDF (fitz) y Pillow</strong></td>
+                            <td>Herramientas críticas para la normalización de archivos PDF y HEIC antes de su procesamiento por la IA.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="section-title">6. Galería de Demostración</h3>
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="media-box shadow-sm">
+                        <img src="images/1.png" alt="Captura 1" onerror="this.src='https://via.placeholder.com/800x450?text=Vista+del+Procesador'">
+                        <div class="media-label">Sin tickets procesados</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media-box shadow-sm">
+                        <img src="images/2.png" alt="Captura 2" onerror="this.src='https://via.placeholder.com/800x450?text=Vista+de+Categorías'">
+                        <div class="media-label">Con tickets procesados</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-12">
+                    <div class="media-box shadow-sm">
+                        <video controls poster="https://via.placeholder.com/800x450?text=Video+Procesamiento">
+                            <source src="images/1.MOV" type="video/mp4">
+                        </video>
+                        <div class="media-label">Funcionamiento básico</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="media-box shadow-sm">
+                        <video controls poster="https://via.placeholder.com/800x450?text=Video+Procesamiento">
+                            <source src="images/2.mp4" type="video/mp4">
+                        </video>
+                        <div class="media-label">Generar y enviar reportes .xlsx</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media-box shadow-sm">
+                        <video controls poster="https://via.placeholder.com/800x450?text=Video+Exportación">
+                            <source src="images/3.mp4" type="video/mp4">
+                        </video>
+                        <div class="media-label">Borrado de datos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="media-box shadow-sm">
+                        <img src="images/3.png" alt="Captura 3" onerror="this.src='https://via.placeholder.com/800x450?text=Reporte+Excel'">
+                        <div class="media-label">Excel gastos.xlsx</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media-box shadow-sm">
+                        <img src="images/4.png" alt="Captura 4" onerror="this.src='https://via.placeholder.com/800x450?text=Sidebar+Actualizado'">
+                        <div class="media-label">Excel gastos_mensuales.xlsx</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0 small opacity-75">Gestor de Gastos Inteligente - Txutxi M.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

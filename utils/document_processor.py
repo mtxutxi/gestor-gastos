@@ -1,7 +1,4 @@
-from config.settings import client, MODEL_ID
 from PIL import Image
-from google.api_core.exceptions import ResourceExhausted
-from google.genai import types
 import io
 import pillow_heif
 
@@ -10,19 +7,7 @@ pillow_heif.register_heif_opener()
 
 def process_receipt(file_bytes, mime_type="image/jpeg"):
     try:
-        content_part = None
-        
-        # 1. Determinar tipo de contenido
-        if mime_type == "application/pdf":
-            # PDF: Enviar bytes directos
-            content_part = types.Part.from_bytes(data=file_bytes, mime_type="application/pdf")
-        else:
-            # IMAGEN (JPG, PNG, HEIC, WEBP)
-            # Pillow maneja HEIC gracias a register_heif_opener()
-            image = Image.open(io.BytesIO(file_bytes))
-            content_part = image
-        
-        # 3. Llamada a través de la Interfaz Unificada (Gemini / Ollama)
+        # 3. Llamada a través de la Interfaz Unificada (Ollama)
         from utils.ai_interface import generate_receipt_json
         
         response_text = generate_receipt_json(file_bytes, mime_type)

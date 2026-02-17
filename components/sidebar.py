@@ -194,22 +194,10 @@ def render_sidebar():
     else:
         st.sidebar.info("Aún no hay gastos registrados.")
         
-    st.sidebar.markdown("---")
+    return page
+
+
     
-    # AI Provider Selector
-    st.sidebar.subheader("🗣️ Motor de IA")
-    provider = st.sidebar.radio(
-        "Selecciona el proveedor:",
-        ["Gemini", "Ollama"],
-        # Default to Ollama (1) instead of Gemini (0)
-        index=1 if st.session_state.get("ai_provider", "Ollama") == "Ollama" else 0,
-        key="ai_provider",
-        help="Gemini: Nube (Más rápido/preciso) | Ollama: Local (Privado)"
-    )
-    
-    if provider == "Ollama":
-        st.sidebar.caption("Modelo: Ollama 3.2-vision")
-    else:
-       st.sidebar.caption("Modelo: Gemini 1.5 Flash")
+
 
     return page
